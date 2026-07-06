@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Treinamento Pesado - CPC 46 Valor Justo</title>
+<style>
+:root{
+  --bg:#2a0508;
+  --red:#7f1118;
+  --red2:#a71922;
+  --card:#fff8f1;
+  --text:#201314;
+  --gold:#ffd45a;
+  --green:#138a36;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,var(--bg),var(--red));color:var(--text)}
+.screen{display:none;min-height:100vh;padding:18px}
+.screen.active{display:block}
+.container{max-width:520px;margin:0 auto}
+.header{background:linear-gradient(135deg,var(--red2),#4a090d);color:white;padding:18px;border-radius:20px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35);border:2px solid rgba(255,212,90,.65)}
+.header h1{font-size:26px;margin:0 0 5px;text-transform:uppercase;letter-spacing:.5px}
+.header p{margin:4px 0;font-weight:bold;color:var(--gold)}
+.card{background:var(--card);margin-top:18px;padding:18px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.28);border:2px solid rgba(255,212,90,.5)}
+.badge{display:inline-block;background:var(--gold);color:#4a090d;padding:7px 12px;border-radius:999px;font-weight:900;margin-bottom:10px}
+.question{font-size:18px;line-height:1.45;font-weight:700;white-space:pre-line}
+.option{display:block;width:100%;margin:10px 0;padding:14px;border-radius:14px;border:2px solid #e4cfcf;background:#fff;font-size:17px;text-align:left;font-weight:700;color:#2b1112}
+.option.correct{background:#d8ffd8;border-color:var(--green)}
+.option.wrong{background:#ffd9d9;border-color:#b00020}
+.feedback{display:none;margin-top:12px;padding:14px;border-radius:14px;font-weight:800;line-height:1.35}
+.feedback.show{display:block}
+.feedback.ok{background:#d8ffd8;color:#064d1b}
+.feedback.no{background:#ffd9d9;color:#76000c}
+input{width:100%;padding:15px;margin:10px 0;border-radius:14px;border:2px solid #d2baba;font-size:17px}
+button.nav, .whatsapp{width:100%;border:none;padding:15px;margin-top:12px;border-radius:15px;font-weight:900;font-size:17px;cursor:pointer}
+.whatsapp{background:#25d366;color:#071d0f}
+.nav{background:var(--gold);color:#3a070a}
+.nav.secondary{background:#fff;color:#681014;border:2px solid #681014}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#fff;border-left:7px solid var(--red2);padding:12px;border-radius:14px;margin:10px 0;font-size:17px;line-height:1.4}
+.answer{background:#d8ffd8;border:3px solid var(--green);padding:16px;border-radius:18px;text-align:center;font-size:22px;font-weight:900;color:#064d1b;margin-top:15px}
+.footer{text-align:center;color:white;font-weight:800;font-size:13px;margin:16px 0 5px}
+.lock{font-size:54px;text-align:center;margin:8px 0}
+.small{font-size:14px;line-height:1.35;color:#4b2b2d}
+ul{padding-left:20px;font-size:17px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<section id="lock" class="screen active">
+  <div class="container">
+    <div class="header">
+      <h1>Treinamento Pesado</h1>
+      <p>Curso de Contabilidade Professor Moreira</p>
+      <p>CPC 46 - Valor Justo</p>
+    </div>
+    <div class="card">
+      <div class="lock">🔒</div>
+      <span class="badge">LEIA!!!</span>
+      <h2>Contine estudando</h2>
+      <p>A procrastinação torna coisas fáceis difíceis e coisas difíceis ainda mais difíceis.</p>
+      <input id="nome" placeholder="Digite seu nome completo" />
+      <input id="whats" placeholder="Digite seu WhatsApp com DDD" inputmode="numeric" />
+      <button class="whatsapp" onclick="liberar()">Enviar WhatsApp e Liberar Material</button>
+      <p class="small">O conteúdo só será liberado após clicar no botão de envio.</p>
+    </div>
+    <div class="footer">Professor Moreira • WhatsApp 61 98532-3574</div>
+  </div>
+</section>
+
+<section id="s1" class="screen">
+  <div class="container">
+    <div class="header">
+      <h1>Questão</h1>
+      <p>Treinamento Pesado</p>
+    </div>
+    <div class="card">
+      <span class="badge">CPC 46</span>
+      <div class="question">Com relação à definição de valor justo, de acordo com o Pronunciamento Técnico CPC 46 - MENSURAÇÃO DO VALOR JUSTO, avalie se os elementos a seguir fazem parte da definição de valor justo.
+
+I. ativos
+II. passivos
+III. receitas
+IV. despesas
+
+Estão corretos os elementos
+
+(A) I e II, apenas.
+(B) III e IV, apenas.
+(C) I e IV, apenas.
+(D) II e III, apenas.
+(E) I, II, III e IV</div>
+    </div>
+    <button class="nav" onclick="go('s2')">Resolver</button>
+  </div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="container">
+    <div class="header"><h1>Resposta</h1><p>Toque na alternativa correta</p></div>
+    <div class="card">
+      <button class="option" onclick="responder(this,false)">(B) III e IV, apenas.</button>
+      <button class="option" onclick="responder(this,true)">(A) I e II, apenas.</button>
+      <button class="option" onclick="responder(this,false)">(C) I e IV, apenas.</button>
+      <button class="option" onclick="responder(this,false)">(D) II e III, apenas.</button>
+      <button class="option" onclick="responder(this,false)">(E) I, II, III e IV.</button>
+      <div id="fb" class="feedback"></div>
+    </div>
+    <div class="grid">
+      <button class="nav secondary" onclick="go('s1')">Voltar</button>
+      <button class="nav" onclick="go('s3')">Ver resolução</button>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="screen">
+  <div class="container">
+    <div class="header"><h1>Resolução</h1><p>Professor Moreira</p></div>
+    <div class="card">
+      <span class="badge">Definição de Valor Justo</span>
+      <div class="box"><strong>Valor justo</strong> é o preço que seria recebido pela venda de um <strong>ativo</strong> ou pago pela transferência de um <strong>passivo</strong> em uma transação não forçada entre participantes do mercado na data de mensuração.</div>
+      <div class="box">A definição menciona apenas dois elementos:</div>
+      <ul>
+        <li>✅ I. Ativos</li>
+        <li>✅ II. Passivos</li>
+        <li>❌ III. Receitas</li>
+        <li>❌ IV. Despesas</li>
+      </ul>
+      <div class="answer">Gabarito: A<br>I e II, apenas.</div>
+    </div>
+    <div class="grid">
+      <button class="nav secondary" onclick="go('s2')">Voltar</button>
+      <button class="nav" onclick="go('s4')">Macete</button>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="screen">
+  <div class="container">
+    <div class="header"><h1>Macete FGV</h1><p>CPC 46</p></div>
+    <div class="card">
+      <span class="badge">DECORE</span>
+      <div class="box"><strong>CPC 46 = Valor Justo = Ativo + Passivo.</strong></div>
+      <div class="box">Receitas e despesas não entram na definição de valor justo.</div>
+      <div class="answer">Ativo ✅ + Passivo ✅<br>Receita ❌ + Despesa ❌</div>
+    </div>
+    <div class="grid">
+      <button class="nav secondary" onclick="go('s3')">Voltar</button>
+      <button class="nav" onclick="reiniciar()">Reiniciar</button>
+    </div>
+    <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  </div>
+</section>
+
+<script>
+const zapProfessor = '5561985323574';
+const assunto = 'CPC 46 - Mensuração do Valor Justo';
+function hideAll(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));}
+function go(id){hideAll();document.getElementById(id).classList.add('active');localStorage.setItem('tp_cpc46_tela', id);}
+function liberar(){
+  const nome = document.getElementById('nome').value.trim();
+  const whats = document.getElementById('whats').value.trim();
+  if(!nome || !whats){alert('Preencha o nome e o WhatsApp para liberar.');return;}
+  localStorage.setItem('tp_cpc46_liberado','sim');
+  localStorage.setItem('tp_cpc46_nome',nome);
+  localStorage.setItem('tp_cpc46_whats',whats);
+  const msg = 'Professor Moreira, estou acessando o material Treinamento Pesado.\n\nAluno: '+nome+'\nWhatsApp: '+whats+'\nAssunto: '+assunto;
+  window.open('https://wa.me/'+zapProfessor+'?text='+encodeURIComponent(msg),'_blank');
+  go('s1');
+}
+function responder(btn, ok){
+  document.querySelectorAll('.option').forEach(o=>o.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('fb');
+  fb.className='feedback show '+(ok?'ok':'no');
+  fb.innerHTML = ok ? '✅ Correto! Valor justo envolve ativos e passivos.' : '❌ Atenção! A definição do CPC 46 envolve apenas ativos e passivos.';
+}
+function reiniciar(){localStorage.removeItem('tp_cpc46_tela');go('s1');}
+window.onload=function(){
+  if(localStorage.getItem('tp_cpc46_liberado')==='sim'){
+    go(localStorage.getItem('tp_cpc46_tela') || 's1');
+  }
+}
+</script>
+</body>
+</html>
